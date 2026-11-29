@@ -1,7 +1,7 @@
 {
   "name": "@ado/baileys",
-  "version": "1.0.4",
-  "description": "Baileys wrapper with interactive-message and sticker utilities",
+  "version": "1.0.5",
+  "description": "Baileys wrapper with interactive-message, sticker and audio-sticker utilities",
   "main": "index.js",
   "scripts": {
     "test": "node --test test/*.test.js",
