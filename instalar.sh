@@ -97,7 +97,7 @@ fi
 bien "Dependencias listas"
 
 paso "Comprobando la biblioteca"
-node -e "const ado=require('./'); if(typeof ado.sendInteractiveButtons!=='function') process.exit(1); console.log('Ado-Baileys '+require('./package.json').version+' · botones disponibles')" || fallar "La biblioteca no carga correctamente."
+node -e "const ado=require('./'); const required=['sendInteractiveButtons','sendModdedSticker','sendAudioStickerMessage','getMessageText','getMessageType','downloadMediaBuffer','sendMediaBuffer','getGroupAdmins','isGroupAdmin','sendPoll','sendLocation','sendContact']; const missing=required.filter(name=>typeof ado[name]!=='function'); if(missing.length){console.error('Faltan helpers:',missing.join(', '));process.exit(1)} console.log('Ado-Baileys '+require('./package.json').version+' · '+required.length+' helpers disponibles')" || fallar "La biblioteca no carga correctamente."
 node --check test/test-botones.js || fallar "El archivo de prueba de botones tiene un error de sintaxis."
 bien "Biblioteca y prueba de botones verificadas"
 

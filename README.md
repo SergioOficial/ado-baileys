@@ -253,3 +253,10 @@ Hecho con 💚 por [SergioOficial](https://github.com/SergioOficial)
 [Repositorio](https://github.com/SergioOficial/ado-baileys) · [Reportar un problema](https://github.com/SergioOficial/ado-baileys/issues)
 
 </div>
+
+
+## 🧰 Más utilidades de Ado (v1.1.0)
+
+Ado-Baileys también incluye helpers para leer mensajes y respuestas interactivas, descargar y reenviar multimedia como `Buffer`, consultar administradores de grupos y enviar encuestas, ubicaciones y contactos.
+
+Consulta la guía completa en [docs/UTILIDADES.md](docs/UTILIDADES.md).
