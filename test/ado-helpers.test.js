@@ -10,6 +10,7 @@ const extras = require('../lib/extras');
 test('message helpers unwrap wrappers and read text and button replies', () => {
   const wrapped = { ephemeralMessage: { message: { extendedTextMessage: { text: 'hola' } } } };
   assert.equal(messages.getMessageText(wrapped), 'hola');
+  assert.equal(messages.getMessageText({ key: { id: '1' }, message: wrapped }), 'hola');
   assert.equal(messages.getMessageType(wrapped), 'extendedTextMessage');
   assert.deepEqual(messages.unwrapMessage({ viewOnceMessageV2: { message: { conversation: 'ok' } } }), { conversation: 'ok' });
   assert.equal(messages.getMessageText({ interactiveResponseMessage: { nativeFlowResponseMessage: { paramsJson: JSON.stringify({ id: 'seleccionado' }) } } }), 'seleccionado');
