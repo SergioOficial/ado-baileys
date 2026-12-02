@@ -57,6 +57,6 @@ test('extras send polls, locations and contacts with validation', async () => {
   assert.ok(sent[0][1].poll);
   assert.equal(sent[1][1].location.degreesLatitude, 23.1);
   assert.match(sent[2][1].contacts.contacts[0].vcard, /FN:Ado/);
-  await assert.rejects(() => extras.sendPoll(sock, 'x', 'Pregunta', ['Solo una']), TypeError);
-  await assert.rejects(() => extras.sendLocation(sock, 'x', 100, 0), RangeError);
+  assert.throws(() => extras.sendPoll(sock, 'x', 'Pregunta', ['Solo una']), TypeError);
+  assert.throws(() => extras.sendLocation(sock, 'x', 100, 0), RangeError);
 });
