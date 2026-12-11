@@ -12,7 +12,7 @@
 
 **Una base ligera para trabajar con WhatsApp Web desde Node.js.**
 
-Conserva la API de Baileys y añade helpers de Ado para botones interactivos y stickers.
+Conserva la API de Baileys y añade helpers de Ado para chat, multimedia, grupos, botones y stickers, además de una colección web de minijuegos.
 
 [Instalación](#instalacion) · [Uso rápido](#uso-rapido) · [Helpers](#helpers-de-ado) · [Sesiones](#sesiones) · [Contribuir](#contribuir) · [Licencia](#licencia)
 
@@ -30,7 +30,7 @@ Conserva la API de Baileys y añade helpers de Ado para botones interactivos y s
 | 🔘 **Botones interactivos** | Helper `sendInteractiveButtons()` para enviar botones nativos. |
 | 🎨 **Stickers** | Helper `sendModdedSticker()` para reenviar stickers conservando sus metadatos. |
 | 🔐 **Autenticación persistente** | Compatible con `useMultiFileAuthState()` y guardado de credenciales. |
-| 🛠️ **CommonJS** | Uso directo con `require()`. |
+| 💬 **Helpers de chat** | Envío de texto, reacciones, lectura y presencia. |\n| 🎮 **Ado Arcade** | Minijuegos HTML independientes para móvil y escritorio. |\n| 🛠️ **CommonJS** | Uso directo con `require()`. |
 
 <picture>
   <img src="docs/assets/divider.svg" alt="" width="100%">
@@ -112,7 +112,7 @@ start().catch(console.error);
 
 ## 🧰 Helpers de Ado
 
-El paquete conserva las exportaciones de Baileys y añade dos utilidades propias.
+El paquete conserva las exportaciones de Baileys y añade utilidades propias para chat, botones, stickers, multimedia y grupos.
 
 ### 🔘 Botones interactivos
 
@@ -260,3 +260,21 @@ Hecho con 💚 por [SergioOficial](https://github.com/SergioOficial)
 Ado-Baileys también incluye helpers para leer mensajes y respuestas interactivas, descargar y reenviar multimedia como `Buffer`, consultar administradores de grupos y enviar encuestas, ubicaciones y contactos.
 
 Consulta la guía completa en [docs/UTILIDADES.md](docs/UTILIDADES.md).
+
+
+<picture>
+  <img src="docs/assets/divider.svg" alt="" width="100%">
+</picture>
+
+## 🎮 Ado Arcade — juegos HTML
+
+El repositorio incluye una pequeña colección de minijuegos web independientes, creados con HTML, CSS y JavaScript puro:
+
+- 🐍 **Neon Snake** — controles táctiles y teclado.
+- 🧠 **Memory Match** — encuentra las ocho parejas.
+- ✖️ **Tres en raya** — dos jugadores en el mismo dispositivo.
+
+Los juegos no requieren Node.js, sesión de WhatsApp ni dependencias externas. Puedes abrirlos en el navegador o publicarlos con GitHub Pages.
+
+- [Abrir Ado Arcade](https://sergiooficial.github.io/ado-baileys/)
+- [Guía para ejecutar y añadir juegos](docs/GAMES.md)

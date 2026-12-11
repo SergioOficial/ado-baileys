@@ -71,3 +71,32 @@ Puedes pasar `{ quoted: message }` en las opciones de envío compatibles.
 - CommonJS (`require`).
 - Se mantienen las exportaciones originales de `@whiskeysockets/baileys`.
 - Las funciones nuevas usan el socket existente; no crean conexiones ni guardan sesiones.
+
+
+## Herramientas de chat
+
+```js
+const {
+  sendText,
+  sendReaction,
+  markMessageRead,
+  sendPresence
+} = require('@ado/baileys');
+
+await sendText(sock, jid, 'Hola', {
+  quoted: message,
+  mentions: ['1234567890@s.whatsapp.net']
+});
+
+await sendReaction(sock, jid, message, '🔥');
+// Para retirar tu reacción:
+await sendReaction(sock, jid, message, '');
+
+await markMessageRead(sock, message);
+await sendPresence(sock, jid, 'composing'); // composing | recording | paused
+```
+
+- `sendText()` valida el texto y permite citar mensajes, mencionar usuarios y controlar la vista previa de enlaces.
+- `sendReaction()` reacciona a un mensaje existente; una cadena vacía elimina la reacción.
+- `markMessageRead()` marca como leído un mensaje recibido.
+- `sendPresence()` actualiza el estado de escritura o grabación. No mantiene temporizadores activos.

@@ -8,6 +8,7 @@ const messageUtils = require('./lib/messages');
 const mediaUtils = require('./lib/media');
 const groupUtils = require('./lib/group');
 const extrasUtils = require('./lib/extras');
+const chatUtils = require('./lib/chat');
 
 module.exports = {
     ...baileys,
@@ -18,5 +19,6 @@ module.exports = {
     ...messageUtils,
     ...mediaUtils,
     ...groupUtils,
-    ...extrasUtils
+    ...extrasUtils,
+    ...chatUtils
 };
