@@ -12,7 +12,7 @@
 
 **Una base ligera para trabajar con WhatsApp Web desde Node.js.**
 
-Conserva la API de Baileys y añade helpers de Ado para botones interactivos y stickers.
+Conserva la API de Baileys y añade helpers de Ado para chat, multimedia, grupos, botones y stickers, además de una colección web de minijuegos.
 
 [Instalación](#instalacion) · [Uso rápido](#uso-rapido) · [Helpers](#helpers-de-ado) · [Sesiones](#sesiones) · [Contribuir](#contribuir) · [Licencia](#licencia)
 
@@ -30,7 +30,7 @@ Conserva la API de Baileys y añade helpers de Ado para botones interactivos y s
 | 🔘 **Botones interactivos** | Helper `sendInteractiveButtons()` para enviar botones nativos. |
 | 🎨 **Stickers** | Helper `sendModdedSticker()` para reenviar stickers conservando sus metadatos. |
 | 🔐 **Autenticación persistente** | Compatible con `useMultiFileAuthState()` y guardado de credenciales. |
-| 🛠️ **CommonJS** | Uso directo con `require()`. |
+| 💬 **Helpers de chat** | Envío de texto, reacciones, lectura y presencia. |\n| 🎮 **Ado Arcade** | Minijuegos HTML independientes para móvil y escritorio. |\n| 🛠️ **CommonJS** | Uso directo con `require()`. |
 
 <picture>
   <img src="docs/assets/divider.svg" alt="" width="100%">
@@ -112,7 +112,7 @@ start().catch(console.error);
 
 ## 🧰 Helpers de Ado
 
-El paquete conserva las exportaciones de Baileys y añade dos utilidades propias.
+El paquete conserva las exportaciones de Baileys y añade utilidades propias para chat, botones, stickers, multimedia y grupos.
 
 ### 🔘 Botones interactivos
 
