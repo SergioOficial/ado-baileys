@@ -278,3 +278,13 @@ Los juegos no requieren Node.js, sesión de WhatsApp ni dependencias externas. P
 
 - [Abrir Ado Arcade](https://sergiooficial.github.io/ado-baileys/)
 - [Guía para ejecutar y añadir juegos](docs/GAMES.md)
+
+
+## 🧪 Baileys Lab
+
+El sitio incluye un laboratorio web para explorar helpers, validar parámetros y generar fragmentos de código para tu bot.
+
+- [Abrir Baileys Lab](https://sergiooficial.github.io/ado-baileys/lab/)
+- [Documentación del laboratorio](docs/LAB.md)
+
+**Límite importante:** GitHub Pages solo aloja contenido estático. El laboratorio valida los datos en el navegador y genera ejemplos; no inicia sesiones ni envía mensajes reales. Para pruebas reales se necesita un backend Node.js seguro que ejecute Baileys y mantenga las credenciales de WhatsApp en el servidor.
