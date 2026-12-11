@@ -260,3 +260,21 @@ Hecho con 💚 por [SergioOficial](https://github.com/SergioOficial)
 Ado-Baileys también incluye helpers para leer mensajes y respuestas interactivas, descargar y reenviar multimedia como `Buffer`, consultar administradores de grupos y enviar encuestas, ubicaciones y contactos.
 
 Consulta la guía completa en [docs/UTILIDADES.md](docs/UTILIDADES.md).
+
+
+<picture>
+  <img src="docs/assets/divider.svg" alt="" width="100%">
+</picture>
+
+## 🎮 Ado Arcade — juegos HTML
+
+El repositorio incluye una pequeña colección de minijuegos web independientes, creados con HTML, CSS y JavaScript puro:
+
+- 🐍 **Neon Snake** — controles táctiles y teclado.
+- 🧠 **Memory Match** — encuentra las ocho parejas.
+- ✖️ **Tres en raya** — dos jugadores en el mismo dispositivo.
+
+Los juegos no requieren Node.js, sesión de WhatsApp ni dependencias externas. Puedes abrirlos en el navegador o publicarlos con GitHub Pages.
+
+- [Abrir Ado Arcade](https://sergiooficial.github.io/ado-baileys/)
+- [Guía para ejecutar y añadir juegos](docs/GAMES.md)
