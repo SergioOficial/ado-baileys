@@ -5,16 +5,32 @@ Estas funciones se exportan desde la raíz del paquete y no sustituyen las expor
 ## Mensajes
 
 ```js
-const { unwrapMessage, getMessageText, getMessageType } = require('@ado/baileys');
+const {
+  unwrapMessage, getMessageText, getMessageType,
+  getChatJid, getSenderJid, isGroupMessage, isFromMe,
+  isMediaMessage, getQuotedMessage
+} = require('@ado/baileys');
 
 const text = getMessageText(message);
 const type = getMessageType(message);
 const content = unwrapMessage(message);
+const chat = getChatJid(message);
+const sender = getSenderJid(message);
+const group = isGroupMessage(message);
+const own = isFromMe(message);
+const media = isMediaMessage(message);
+const quoted = getQuotedMessage(message);
 ```
 
 - `unwrapMessage(message)`: desenvuelve mensajes ephemeral, view-once, edited y document-with-caption.
 - `getMessageText(message)`: obtiene texto, captions, selección de botones, listas y respuestas native-flow.
 - `getMessageType(message)`: devuelve el tipo de contenido, por ejemplo `imageMessage`.
+- `getChatJid(message)`: devuelve el JID del chat o `null`.
+- `getSenderJid(message)`: devuelve el JID del remitente, incluyendo participantes de grupos, o `null`.
+- `isGroupMessage(message)`: indica si el mensaje procede de un grupo.
+- `isFromMe(message)`: indica si el mensaje fue enviado por la propia cuenta.
+- `isMediaMessage(message)`: identifica imágenes, vídeos, audios, documentos y stickers.
+- `getQuotedMessage(message)`: extrae el mensaje citado y sus datos básicos, o devuelve `null`.
 
 ## Multimedia
 
@@ -71,7 +87,6 @@ Puedes pasar `{ quoted: message }` en las opciones de envío compatibles.
 - CommonJS (`require`).
 - Se mantienen las exportaciones originales de `@whiskeysockets/baileys`.
 - Las funciones nuevas usan el socket existente; no crean conexiones ni guardan sesiones.
-
 
 ## Herramientas de chat
 
