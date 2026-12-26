@@ -16,6 +16,43 @@ test('message helpers unwrap wrappers and read text and button replies', () => {
   assert.equal(messages.getMessageText({ interactiveResponseMessage: { nativeFlowResponseMessage: { paramsJson: JSON.stringify({ id: 'seleccionado' }) } } }), 'seleccionado');
 });
 
+test('message helpers identify chat, sender, group, own and media messages', () => {
+  const groupMessage = {
+    key: { remoteJid: '123@g.us', participant: '456@s.whatsapp.net', fromMe: false },
+    message: { imageMessage: { caption: 'foto' } },
+  };
+  assert.equal(messages.getChatJid(groupMessage), '123@g.us');
+  assert.equal(messages.getSenderJid(groupMessage), '456@s.whatsapp.net');
+  assert.equal(messages.isGroupMessage(groupMessage), true);
+  assert.equal(messages.isFromMe(groupMessage), false);
+  assert.equal(messages.isMediaMessage(groupMessage), true);
+  assert.equal(messages.getMessageText(groupMessage), 'foto');
+  assert.equal(messages.isFromMe({ key: { fromMe: true } }), true);
+  assert.equal(messages.isGroupMessage({ key: { remoteJid: '123@s.whatsapp.net' } }), false);
+  assert.equal(messages.isMediaMessage({ message: { conversation: 'hola' } }), false);
+});
+
+test('getQuotedMessage extracts quoted message and its sender metadata', () => {
+  const message = {
+    key: { remoteJid: '123@g.us', participant: '456@s.whatsapp.net' },
+    message: {
+      extendedTextMessage: {
+        text: 'respuesta',
+        contextInfo: {
+          stanzaId: 'quoted-id',
+          participant: '789@s.whatsapp.net',
+          quotedMessage: { conversation: 'mensaje citado' },
+        },
+      },
+    },
+  };
+  const quoted = messages.getQuotedMessage(message);
+  assert.equal(quoted.message.conversation, 'mensaje citado');
+  assert.equal(quoted.key.id, 'quoted-id');
+  assert.equal(quoted.key.participant, '789@s.whatsapp.net');
+  assert.equal(messages.getQuotedMessage({ message: { conversation: 'sin cita' } }), null);
+});
+
 test('media helpers identify and download a bounded media stream', async () => {
   const message = { message: { imageMessage: { mimetype: 'image/jpeg' } } };
   assert.equal(media.findMediaMessage(message).type, 'image');
